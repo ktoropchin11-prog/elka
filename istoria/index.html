@@ -20,9 +20,9 @@ h1,h2,h3,.os{font-family:Oswald,"Arial Narrow",sans-serif;font-weight:600;line-h
 #shade{position:absolute;inset:0;background:linear-gradient(#0a122600 45%,#0a1226c0 88%);pointer-events:none}
 #hero{position:absolute;left:50%;bottom:var(--boxh,220px);height:min(58vh,620px);transform:translateX(-50%);opacity:0;transition:opacity .25s;pointer-events:none;filter:drop-shadow(0 10px 18px #0007)}
 #hero.on{opacity:1}#hero.talk{animation:talk .42s ease-in-out}@keyframes talk{30%{transform:translateX(-50%) translateY(-7px) rotate(-.7deg)}70%{transform:translateX(-50%) translateY(0) rotate(.5deg)}}
-#hud{position:absolute;top:12px;left:12px;right:12px;display:flex;gap:8px;align-items:flex-start}
+#hud{position:absolute;z-index:3;pointer-events:none;top:12px;left:12px;right:12px;display:flex;gap:8px;align-items:flex-start}
 #led{display:flex;gap:14px;background:#12100d;border:2px solid #3a342b;border-radius:6px;padding:5px 12px;color:#ff9a2e;font:600 23px/1.25 Oswald,sans-serif;font-variant-numeric:tabular-nums;text-shadow:0 0 9px #ff7a0099}#led span:last-child{color:#7fd0ff;text-shadow:0 0 9px #2f9fff88}
-#hud button{margin-left:auto;min-height:44px;padding:0 14px;border:0;border-radius:6px;background:#0d1830b8;color:#fff;font:500 16px Oswald,sans-serif;cursor:pointer}#hud button+button{margin-left:0}
+#hud button{pointer-events:auto;margin-left:auto;min-height:44px;padding:0 14px;border:0;border-radius:6px;background:#0d1830b8;color:#fff;font:500 16px Oswald,sans-serif;cursor:pointer}#hud button+button{margin-left:0}
 #box{position:absolute;left:0;right:0;bottom:0;padding:0 14px max(14px,env(safe-area-inset-bottom))}
 #in{max-width:860px;margin:auto;position:relative}
 #say{display:flex;align-items:flex-start;width:100%;text-align:left;background:#101b33f2;color:#fff;border:0;border-radius:10px;padding:22px 24px 24px;min-height:132px;cursor:pointer;box-shadow:0 0 0 1px #ffffff1f,0 12px 40px #0006}
@@ -42,14 +42,17 @@ h1,h2,h3,.os{font-family:Oswald,"Arial Narrow",sans-serif;font-weight:600;line-h
 #t1 input{height:56px;border:0;border-radius:8px;background:var(--paper);color:var(--ink);padding:0 16px;font-size:20px;font-weight:600}
 .go{min-height:56px;border:0;border-radius:8px;background:var(--red);color:#fff;font:600 21px Oswald,sans-serif;padding:0 24px;cursor:pointer}.go:hover{background:#cf3428}
 .ln{border:0;background:none;color:#fff;text-decoration:underline;text-underline-offset:4px;min-height:44px;padding:0;cursor:pointer;text-align:left}
-#fin,#all{background:#0a1226c9}
+#fin,#all{background:#0a1226c9}#fin{padding-top:72px}#all{z-index:4}
 .tk{width:min(640px,100%);background:var(--paper);color:var(--ink);border-radius:6px;padding:26px clamp(18px,5vw,38px) 28px;position:relative;box-shadow:0 16px 50px #0009;display:grid;gap:18px;--h:radial-gradient(circle at 0 50%,#0000 9px,#000 9.5px) 0 0/51% 34px repeat-y,radial-gradient(circle at 100% 50%,#0000 9px,#000 9.5px) 100% 0/51% 34px repeat-y;-webkit-mask:var(--h);mask:var(--h)}
 .tk .sm{font:500 15px Oswald,sans-serif;color:#6d5f42;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 .tk h2{font-size:clamp(34px,7vw,50px);color:var(--red)}#gr{font-size:20px;line-height:1.55}
 #nt{display:grid;gap:12px;border-top:2px dashed #b9a679;padding-top:16px}#nt h3{font-size:19px}#nt div{display:grid;grid-template-columns:52px minmax(0,1fr);gap:12px;align-items:center;font-size:17px;line-height:1.4}#nt b{display:block;font:600 15px Oswald,sans-serif;color:#6d5f42}
 #nt span.f{width:52px;height:52px;border-radius:50%;background:#28406b no-repeat 50% 9%/150%}
 .row{display:flex;flex-wrap:wrap;gap:10px}.row .go{font-size:18px;min-height:50px}.go.dk{background:var(--ink)}
-#al{display:grid;gap:10px;list-style:none;margin:0;padding:0}#al li{display:grid;gap:2px;padding:10px 0;border-bottom:1px dashed #b9a679}#al b{font:600 20px Oswald,sans-serif}#al .no b{color:#8a7a57}
+#al{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px;list-style:none;margin:0;padding:0}#al li{position:relative;border-radius:8px;overflow:hidden;background:#28406b;color:#fff;min-height:128px}
+#al .pic{position:absolute;inset:0;background:center/cover}#al .no .pic{inset:-14px;filter:blur(13px) saturate(.6) brightness(.75)}#al .no::after{content:"";position:absolute;inset:0;background:#dfe7f640}
+#al .no p{position:absolute;inset:0;z-index:1;display:grid;place-content:center;font:600 34px Oswald,sans-serif;text-shadow:0 2px 10px #0009}
+#al details{position:relative;min-height:128px;display:block}#al summary{list-style:none;cursor:pointer;min-height:128px;display:flex;flex-direction:column;justify-content:flex-end;padding:12px 14px;background:linear-gradient(#0a122600 25%,#0a1226d9);font:600 21px/1.15 Oswald,sans-serif}#al summary::-webkit-details-marker{display:none}#al summary small{font:500 14px Oswald,sans-serif;color:#cfdcf2;margin-top:3px}#al details p{padding:12px 14px 16px;background:#101b33;font-size:16.5px;line-height:1.5}#al li:has(details[open]){grid-column:1/-1}#al summary:focus-visible{outline:3px solid var(--lamp);outline-offset:-3px}
 #blk{position:absolute;inset:0;background:#070c18;pointer-events:none;opacity:0;transition:opacity .5s}#blk.on{opacity:1}
 @media(max-width:600px){body{font-size:18px}#hero{height:min(46vh,430px)}#say{padding:20px 18px 24px;min-height:150px}#title{align-items:end;padding:18px;background:linear-gradient(#0a122600 25%,#0a1226e8 62%)}#led{font-size:20px;gap:10px;padding:5px 10px}#pick button{padding:10px 14px}}
 @media(max-height:560px){#hero{height:48vh}#say{min-height:96px;padding:18px 20px 16px}body{font-size:17px}}
@@ -65,7 +68,7 @@ h1,h2,h3,.os{font-family:Oswald,"Arial Narrow",sans-serif;font-weight:600;line-h
 <form id="f"><label for="nm">Кто едет?</label><input id="nm" maxlength="40" autocomplete="off" placeholder="Имя, можно с фамилией" enterkeyhint="go"><button class="go">Сесть в автобус</button></form>
 <p id="cnt"></p></div></section>
 <section class="over" id="fin" hidden><article class="tk"><p class="sm"><span>Билет до Сосновки</span><span id="sr"></span></p><h2 id="et"></h2><p id="gr"></p><div id="nt"></div><div class="row"><button class="go" id="re" type="button">Проехать ещё раз</button><button class="go dk" id="bk" type="button">Вернуться к развилке</button><button class="go dk" id="ot" type="button">Другой пассажир</button></div></article></section>
-<section class="over" id="all" hidden><article class="tk"><h2>Концовки</h2><ul id="al"></ul><div class="row"><button class="go" id="cl" type="button">Закрыть</button></div></article></section>
+<section class="over" id="all" hidden><article class="tk"><h2>Концовки</h2><p id="ah"></p><ul id="al"></ul><div class="row"><button class="go" id="cl" type="button">Закрыть</button></div></article></section>
 </div>
 <script src="tunes.js"></script><script src="story.js"></script>
 <script>{
@@ -131,7 +134,11 @@ addEventListener('keydown',e=>{if(!st||!$('fin').hidden||!$('all').hidden)return
 function finish(){const id=node.end,E=ENDS[id];if(!mem.ends.includes(id))mem.ends.push(id);keep();count();hero('');box.hidden=true;$('et').textContent=E[0];$('gr').textContent=sub(E[2]);$('sr').textContent=`Концовка ${mem.ends.length} из ${Object.keys(ENDS).length}`;
  const N=NOTES.filter(n=>n[1](st.f)).slice(0,4);$('nt').hidden=!N.length;$('nt').innerHTML=N.length?'<h3>Попутчики передают</h3>':'';for(const[k,,t]of N){const d=document.createElement('div'),f=document.createElement('span'),p=document.createElement('p'),b=document.createElement('b');f.className='f';f.style.backgroundImage=`url(${src(FILE[k],'s')})`;b.textContent=WHO[k];p.append(b,t);d.append(f,p);$('nt').append(d)}
  $('bk').hidden=!fork;$('fin').hidden=false;$('fin').scrollTop=0}
-function list(){$('al').replaceChildren(...Object.entries(ENDS).map(([k,E])=>{const l=document.createElement('li'),b=document.createElement('b'),o=mem.ends.includes(k);if(!o)l.className='no';b.textContent=o?E[0]:'Ещё не открыта';l.append(b,E[1]);return l}));$('all').hidden=false;$('cl').focus()}
+const PIC={home:'home',cafe:'inside',bus:'salon',real:'field',field:'field',grader:'cafe',sleep:'road'};
+function list(){const n=mem.ends.length,who=st?.full||mem.name||'';$('ah').textContent=n==7?'Открыты все семь. Геннадьич снимает ушанку.':n?`Открыто ${n} из 7. Нажми на открытую, чтобы перечитать поздравление.`:'Пока всё под стеклом. Концовка откроется, когда до неё доедешь.';
+ $('al').replaceChildren(...Object.keys(ENDS).map((k,i)=>{const E=ENDS[k],l=document.createElement('li'),p=document.createElement('div'),o=mem.ends.includes(k);p.className='pic';p.style.backgroundImage=`url(img/${o?PIC[k]:['road','field','inside','salon','cafe','home','hood'][i]}.webp)`;l.append(p);
+ if(!o){l.className='no';l.setAttribute('aria-label','Закрытая концовка');const q=document.createElement('p');q.textContent='?';l.append(q);return l}
+ const d=document.createElement('details'),m=document.createElement('summary'),z=document.createElement('small'),t=document.createElement('p');z.textContent='Перечитать';m.append(E[0],z);t.textContent=E[2].replaceAll('7-м','7\u2011м').replaceAll('{N}, с',who?who+', с':'С');d.append(m,t);d.ontoggle=()=>z.textContent=d.open?'Свернуть':'Перечитать';l.append(d);return l}));$('all').hidden=false;$('all').scrollTop=0;$('cl').focus({preventScroll:true})}
 $('men').onclick=list;$('cl').onclick=()=>$('all').hidden=true;
 const count=()=>{const n=mem.ends.length;$('cnt').textContent=n?`Открыто концовок: ${n} из ${Object.keys(ENDS).length}`:'Минут на пять. Концовок семь.'};count();
 const fresh=(full)=>{const name=full.split(' ')[0].slice(0,16),low=full.toLowerCase().replace(/ё/g,'е'),odd=!/\p{L}/u.test(full)||/\d/.test(full)||full.split(' ').length>3||/(ху[йияею]|пизд|еб[аеиоу]|бля|муд[аои]|залуп|жоп|говн|сук[аи]|член|писю|сиськ|дроч|пид[оа]р|гандон|шлюх|срак|какаш)/.test(low);return{full,name,min:22*60+14,deg:14,f:{odd,full:full.includes(' '),twin:/^(геннад|ген[аы]$|раис|рая$|раечк|толи|толя|анатоли|семен|сема|людмил|люда|люся|степан|степа)/.test(low.split(' ')[0])}}};
