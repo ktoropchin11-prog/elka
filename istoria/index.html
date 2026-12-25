@@ -22,7 +22,7 @@ h1,h2,h3,.os{font-family:Oswald,"Arial Narrow",sans-serif;font-weight:600;line-h
 #hero.on{opacity:1}#hero.talk{animation:talk .42s ease-in-out}@keyframes talk{30%{transform:translateX(-50%) translateY(-7px) rotate(-.7deg)}70%{transform:translateX(-50%) translateY(0) rotate(.5deg)}}
 #hud{position:absolute;z-index:3;pointer-events:none;top:12px;left:12px;right:12px;display:flex;gap:8px;align-items:flex-start}
 #led{display:flex;gap:14px;background:#12100d;border:2px solid #3a342b;border-radius:6px;padding:5px 12px;color:#ff9a2e;font:600 23px/1.25 Oswald,sans-serif;font-variant-numeric:tabular-nums;text-shadow:0 0 9px #ff7a0099}#led span:last-child{color:#7fd0ff;text-shadow:0 0 9px #2f9fff88}
-#hud button{pointer-events:auto;margin-left:auto;min-height:44px;padding:0 14px;border:0;border-radius:6px;background:#0d1830b8;color:#fff;font:500 16px Oswald,sans-serif;cursor:pointer}#hud button+button{margin-left:0}
+#vol{pointer-events:auto;margin-left:auto;display:flex;align-items:center;height:44px;background:#0d1830b8;border-radius:6px;padding-right:12px;flex:0 1 auto}#vol button{background:none;padding:0 8px 0 10px;display:grid;place-items:center}#vr{-webkit-appearance:none;appearance:none;width:130px;min-width:40px;height:44px;margin:0;background:none;cursor:pointer;--v:80%}#vr::-webkit-slider-runnable-track{height:6px;border-radius:3px;background:linear-gradient(90deg,var(--lamp) var(--v),#ffffff4d var(--v))}#vr::-moz-range-track{height:6px;border-radius:3px;background:linear-gradient(90deg,var(--lamp) var(--v),#ffffff4d var(--v))}#vr::-webkit-slider-thumb{-webkit-appearance:none;width:20px;height:20px;margin-top:-7px;border-radius:50%;background:#fff}#vr::-moz-range-thumb{width:20px;height:20px;border:0;border-radius:50%;background:#fff}#hud button{pointer-events:auto;min-height:44px;padding:0 14px;border:0;border-radius:6px;background:#0d1830b8;color:#fff;font:500 16px Oswald,sans-serif;cursor:pointer}
 #box{position:absolute;left:0;right:0;bottom:0;padding:0 14px max(14px,env(safe-area-inset-bottom))}
 #in{max-width:860px;margin:auto;position:relative}
 #say{display:flex;align-items:flex-start;width:100%;text-align:left;background:#101b33f2;color:#fff;border:0;border-radius:10px;padding:22px 24px 24px;min-height:132px;cursor:pointer;box-shadow:0 0 0 1px #ffffff1f,0 12px 40px #0006}
@@ -54,13 +54,13 @@ h1,h2,h3,.os{font-family:Oswald,"Arial Narrow",sans-serif;font-weight:600;line-h
 #al .no p{position:absolute;inset:0;z-index:1;display:grid;place-content:center;font:600 34px Oswald,sans-serif;text-shadow:0 2px 10px #0009}
 #al details{position:relative;min-height:128px;display:block}#al summary{list-style:none;cursor:pointer;min-height:128px;display:flex;flex-direction:column;justify-content:flex-end;padding:12px 14px;background:linear-gradient(#0a122600 25%,#0a1226d9);font:600 21px/1.15 Oswald,sans-serif}#al summary::-webkit-details-marker{display:none}#al summary small{font:500 14px Oswald,sans-serif;color:#cfdcf2;margin-top:3px}#al details p{padding:12px 14px 16px;background:#101b33;font-size:16.5px;line-height:1.5}#al li:has(details[open]){grid-column:1/-1}#al summary:focus-visible{outline:3px solid var(--lamp);outline-offset:-3px}
 #blk{position:absolute;inset:0;background:#070c18;pointer-events:none;opacity:0;transition:opacity .5s}#blk.on{opacity:1}
-@media(max-width:600px){body{font-size:18px}#hero{height:min(46vh,430px)}#say{padding:20px 18px 24px;min-height:150px}#title{align-items:end;padding:18px;background:linear-gradient(#0a122600 25%,#0a1226e8 62%)}#led{font-size:20px;gap:10px;padding:5px 10px}#pick button{padding:10px 14px}}
+@media(max-width:600px){#vr{width:84px}#hud{gap:6px;left:8px;right:8px}#hud button{padding:0 10px}body{font-size:18px}#hero{height:min(46vh,430px)}#say{padding:20px 18px 24px;min-height:150px}#title{align-items:end;padding:18px;background:linear-gradient(#0a122600 25%,#0a1226e8 62%)}#led{font-size:20px;gap:10px;padding:5px 10px}#pick button{padding:10px 14px}}
 @media(max-height:560px){#hero{height:48vh}#say{min-height:96px;padding:18px 20px 16px}body{font-size:17px}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style></head><body>
 <div id="stage"><div class="bg on" id="b0" style="background-image:url(img/road.webp)"></div><div class="bg" id="b1"></div><canvas id="fx"></canvas><div id="shade"></div>
 <img id="hero" alt="">
-<div id="hud"><div id="led" hidden><span id="ck" aria-label="Время">22:14</span><span id="dg" aria-label="Температура">+14°</span></div><button id="snd" type="button"></button><button id="men" type="button">Концовки</button></div>
+<div id="hud"><div id="led" hidden><span id="ck" aria-label="Время">22:14</span><span id="dg" aria-label="Температура">+14°</span></div><div id="vol"><button id="snd" type="button"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M4 9.5v5h3.5L12 19V5L7.5 9.5z" fill="currentColor" stroke-linejoin="round"/><path id="w1" d="M15.5 9a4 4 0 0 1 0 6"/><path id="w2" d="M18 6.5a8 8 0 0 1 0 11"/><path id="w0" d="M16 9.5l5 5M21 9.5l-5 5"/></svg></button><input id="vr" type="range" min="0" max="100" step="1" aria-label="Громкость"></div><button id="men" type="button">Концовки</button></div>
 <div id="box" hidden><div id="in"><span id="who" class="os" hidden></span><button id="say" type="button" aria-live="polite"><span id="tx"></span><span id="nx" hidden></span></button><div id="pick" hidden></div></div></div>
 <div id="blk"></div>
 <section class="over" id="title"><div id="t1"><div class="plate"><h1>Последний рейс</h1><p>Маршрут 113, до Сосновки</p></div>
@@ -79,8 +79,9 @@ const src=(k,x)=>`img/${k}_${x}.webp`,EXS={g:'nswa',r:'nswa',t:'nswa',s:'nsw',l:
 const pre=u=>pics[u]||(pics[u]=new Promise(r=>{const i=new Image();i.onload=i.onerror=()=>r(u);i.src=u}));
 
 /* ===== звук ===== */
-let ac,out,mus,wind,wg,snd=mem.snd===0?0:1,play=null,at=0,side=0,radio=0;const mid=n=>440*2**((n-69)/12);
-const wake=()=>{if(!snd)return;try{if(!ac){ac=new(window.AudioContext||window.webkitAudioContext)();out=ac.createGain();out.gain.value=.9;out.connect(ac.createDynamicsCompressor()).connect(ac.destination);
+let ac,out,mus,wind,wg,vol=mem.vol??80,snd=mem.snd===0?0:1,play=null,at=0,side=0,radio=0;const mid=n=>440*2**((n-69)/12);
+const gain=()=>(vol/100)**1.5*1.25;
+const wake=()=>{if(!snd)return;try{if(!ac){ac=new(window.AudioContext||window.webkitAudioContext)();out=ac.createGain();out.gain.value=gain();out.connect(ac.createDynamicsCompressor()).connect(ac.destination);
  mus=ac.createGain();mus.gain.value=0;const hp=ac.createBiquadFilter(),lp=ac.createBiquadFilter();hp.type='highpass';hp.frequency.value=260;lp.type='lowpass';lp.frequency.value=2600;mus.connect(hp).connect(lp).connect(out);
  const n=ac.createBuffer(1,ac.sampleRate*3,ac.sampleRate),d=n.getChannelData(0);let b=0;for(let i=0;i<d.length;i++){b=b*.97+(Math.random()*2-1)*.06;d[i]=b*2.4+(Math.random()*2-1)*.05}ac.nz=n;
  wind=ac.createBufferSource();wind.buffer=n;wind.loop=true;const f=ac.createBiquadFilter(),l=ac.createOscillator(),a=ac.createGain();f.type='bandpass';f.frequency.value=420;f.Q.value=.8;l.frequency.value=.11;a.gain.value=190;l.connect(a).connect(f.frequency);wg=ac.createGain();wg.gain.value=0;wind.connect(f).connect(wg).connect(out);wind.start();l.start();setInterval(band,120);air(cur.bg)}
@@ -97,8 +98,10 @@ const PITCH={g:43,r:58,t:48,s:69,l:60,d:39},blip=k=>{if(!snd||!ac||!k)return;con
 const FXS={stall(){for(let i=0;i<9;i++){hiss(.12,140,1.4/(1+i*.18),'lowpass',i*(.13+i*.035))}},start(){for(let i=0;i<7;i++)hiss(.13,170,1.1,'lowpass',i*.2);for(let i=0;i<34;i++)hiss(.12,120+i*2,.9,'lowpass',2+i*.075)},
  bells(){const t=ac.currentTime;for(let i=0;i<12;i++)[[48,.3],[60,.16],[67,.09],[76,.05]].forEach(([n,v])=>note(n,t+i*1.25,2.6,v));for(let i=0;i<14;i++)setTimeout(boom,900+i*780)},
  magic(){const t=ac.currentTime;[60,64,67,72,74,79,84,88].forEach((n,i)=>note(n,t+i*.34,2.8,.12))},horn(){const t=ac.currentTime;[45,52,57].forEach(n=>{for(let i=0;i<5;i++)note(n,t+i*.55,.75,.13,'sawtooth')});for(let i=0;i<8;i++)setTimeout(boom,2500+i*900)}};
-const paint=()=>{$('snd').textContent=snd?'Звук вкл.':'Звук выкл.';$('snd').setAttribute('aria-pressed',!!snd)};paint();
-$('snd').onclick=()=>{snd=snd?0:1;mem.snd=snd;keep();paint();play=null;if(!snd)ac?.suspend();else{wake();ac?.resume()}};
+const paint=()=>{const v=snd?vol:0;$('vr').value=v;$('vr').style.setProperty('--v',v+'%');$('w1').style.display=v?'':'none';$('w2').style.display=v>50?'':'none';$('w0').style.display=v?'none':'';$('snd').setAttribute('aria-label',v?'Выключить звук':'Включить звук')};paint();
+const setSnd=on=>{if(on==snd)return;snd=on;play=null;if(!on)ac?.suspend();else{wake();ac?.resume()}},save=()=>{mem.snd=snd;mem.vol=vol;keep();paint()};
+$('snd').onclick=()=>{if(!snd&&vol<5)vol=60;setSnd(snd?0:1);if(ac)out.gain.value=gain();save()};
+$('vr').oninput=()=>{const v=+$('vr').value;if(v)vol=v;setSnd(v?1:0);if(v)wake();if(ac&&v)out.gain.setTargetAtTime(gain(),ac.currentTime,.03);save()};
 document.addEventListener('visibilitychange',()=>{if(ac)document.hidden||!snd?ac.suspend():ac.resume()});
 
 /* ===== снег и салют ===== */
@@ -128,14 +131,14 @@ async function next(){if(lock||!st)return;if(typing){typing();return}const l=q.s
 function write(t,k){const e=$('tx');$('nx').hidden=true;e.textContent='';const a=document.createTextNode(''),b=document.createElement('i');b.textContent=t;e.append(a,b);let i=0,tm;const end=()=>{clearInterval(tm);a.data=t;b.textContent='';typing=null;$('nx').hidden=false};if(calm)return end();typing=end;tm=setInterval(()=>{i+=2;a.data=t.slice(0,i);b.textContent=t.slice(i);if(i%6==0)blip(k);if(i>=t.length)end()},26)}
 function done(){if(node.end)return finish();if(node.go)return enter(node.go);const p=$('pick');$('say').hidden=$('nx').hidden=true;$('who').hidden=true;p.hidden=false;p.replaceChildren(...node.pick.filter(o=>!o.if||o.if(st.f)).map(o=>{const b=document.createElement('button');b.type='button';b.textContent=sub(o.t);b.onclick=()=>{wake();if(o.set)st.f[o.set]=1;p.hidden=true;$('say').hidden=false;$('tx').textContent='';enter(o.to)};return b}));if(matchMedia('(hover:hover)').matches)p.firstChild.focus({preventScroll:true})}
 $('say').onclick=()=>{wake();next()};
-addEventListener('keydown',e=>{if(!st||!$('fin').hidden||!$('all').hidden)return;const b=$('pick').hidden?null:$('pick').children[+e.key-1];if(b)b.click();else if((e.key==' '||e.key=='ArrowRight')&&$('pick').hidden&&document.activeElement!=$('say')){e.preventDefault();wake();next()}});
+addEventListener('keydown',e=>{if(!st||e.target.type=='range'||!$('fin').hidden||!$('all').hidden)return;const b=$('pick').hidden?null:$('pick').children[+e.key-1];if(b)b.click();else if((e.key==' '||e.key=='ArrowRight')&&$('pick').hidden&&!e.target.closest?.('button,input')){e.preventDefault();wake();next()}});
 
 /* ===== финал ===== */
 function finish(){const id=node.end,E=ENDS[id];if(!mem.ends.includes(id))mem.ends.push(id);keep();count();hero('');box.hidden=true;$('et').textContent=E[0];$('gr').textContent=sub(E[2]);$('sr').textContent=`Концовка ${mem.ends.length} из ${Object.keys(ENDS).length}`;
  const N=NOTES.filter(n=>n[1](st.f)).slice(0,4);$('nt').hidden=!N.length;$('nt').innerHTML=N.length?'<h3>Попутчики передают</h3>':'';for(const[k,,t]of N){const d=document.createElement('div'),f=document.createElement('span'),p=document.createElement('p'),b=document.createElement('b');f.className='f';f.style.backgroundImage=`url(${src(FILE[k],'s')})`;b.textContent=WHO[k];p.append(b,t);d.append(f,p);$('nt').append(d)}
  $('bk').hidden=!fork;$('fin').hidden=false;$('fin').scrollTop=0}
 const PIC={home:'home',cafe:'inside',bus:'salon',real:'field',field:'field',grader:'cafe',sleep:'road'};
-function list(){const n=mem.ends.length,who=st?.full||mem.name||'';$('ah').textContent=n==7?'Открыты все семь. Геннадьич снимает ушанку.':n?`Открыто ${n} из 7. Нажми на открытую, чтобы перечитать поздравление.`:'Пока всё под стеклом. Концовка откроется, когда до неё доедешь.';
+function list(){const n=mem.ends.length,who=st?.full||mem.name||'';$('ah').textContent=n==7?'Открыты все семь. Геннадьич снимает ушанку.':n?`Открыто ${n} из 7. Нажми на открытую, чтобы перечитать поздравление.`:'';$('ah').hidden=!n;
  $('al').replaceChildren(...Object.keys(ENDS).map((k,i)=>{const E=ENDS[k],l=document.createElement('li'),p=document.createElement('div'),o=mem.ends.includes(k);p.className='pic';p.style.backgroundImage=`url(img/${o?PIC[k]:['road','field','inside','salon','cafe','home','hood'][i]}.webp)`;l.append(p);
  if(!o){l.className='no';l.setAttribute('aria-label','Закрытая концовка');const q=document.createElement('p');q.textContent='?';l.append(q);return l}
  const d=document.createElement('details'),m=document.createElement('summary'),z=document.createElement('small'),t=document.createElement('p');z.textContent='Перечитать';m.append(E[0],z);t.textContent=E[2].replaceAll('7-м','7\u2011м').replaceAll('{N}, с',who?who+', с':'С');d.append(m,t);d.ontoggle=()=>z.textContent=d.open?'Свернуть':'Перечитать';l.append(d);return l}));$('all').hidden=false;$('all').scrollTop=0;$('cl').focus({preventScroll:true})}
