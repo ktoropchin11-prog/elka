@@ -6,7 +6,7 @@
 <meta name="description" content="Впиши имя и посмотри, что случится у ёлки.">
 <meta property="og:title" content="Именная ёлка"><meta property="og:description" content="Впиши имя и посмотри, что случится у ёлки.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=Golos+Text:wght@400;600;700&display=swap">
+<link rel="stylesheet" href="f/b.css">
 <style>
 :root{color-scheme:light;--man:#ff8f2b;--ink:#2b1105;--snow:#f3f8f7;--red:#c2202e;--pine:#0f4a3c}
 body.c-d{--man:#ffc83d}body.c-g{--man:#ff9fb0}body.c-y{--man:#43cdbf}
@@ -103,11 +103,12 @@ body.gate #gate{display:grid;align-items:end;justify-items:center;pointer-events
 #whois{display:grid;gap:12px}#whois[hidden],#gin form[hidden]{display:none}#wq{font-weight:700}
 @media(min-width:900px){body.gate #gate{align-items:center;justify-items:start;padding-left:4vw}}
 #wf{margin:0}
+.prv{color:#fff;font-size:15px;justify-self:start;padding:10px 0;text-underline-offset:4px}
 </style>
 <div id="gate"><div id="gin"><h1>Именная ёлка</h1><p id="lead"></p>
 <form id="f"><label for="who" id="wl0">Как тебя зовут?</label><input id="who" maxlength="40" autocomplete="off" placeholder="Твоё имя" enterkeyhint="go"><button class="b" id="go">Зажечь ёлку</button></form>
 <div id="whois" hidden><p id="wq"></p><form id="wf"><label for="sur" id="wt"></label><input id="sur" maxlength="24" autocomplete="off" enterkeyhint="go"><button class="b">Открыть</button></form><button class="b q" id="skip" type="button">Просто зажечь ёлку</button></div>
-<button class="b q" id="notme" type="button" hidden>Это не я</button></div></div>
+<button class="b q" id="notme" type="button" hidden>Это не я</button><a class="prv" href="pravila/">Правила и данные</a></div></div>
 <section id="panel">
 <h1>Именная ёлка</h1>
 <p id="until"></p>
