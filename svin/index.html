@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Он смотрит</title>
+<meta name="description" content="Посмотри на него в ответ. Со звуком.">
+<meta name="robots" content="noindex">
+<meta property="og:title" content="Он смотрит">
+<meta property="og:description" content="Посмотри на него в ответ. Со звуком.">
+<meta property="og:image" content="https://ktoropchin11-prog.github.io/elka/svin/cover.jpg">
+<meta name="theme-color" content="#aaa6a4">
+<link rel="icon" href="pig-s.webp">
+<link rel="preload" as="image" href="pig.webp">
+<style>
+@font-face{font-family:Dela;src:url(dela-cyr.woff2) format("woff2");unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116;font-display:swap}
+@font-face{font-family:Dela;src:url(dela-lat.woff2) format("woff2");unicode-range:U+0000-00FF,U+2000-206F;font-display:swap}
+@font-face{font-family:Rub;font-weight:500;src:url(rubik-cyr.woff2) format("woff2");unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116;font-display:swap}
+@font-face{font-family:Rub;font-weight:500;src:url(rubik-lat.woff2) format("woff2");unicode-range:U+0000-00FF,U+2000-206F;font-display:swap}
+*{box-sizing:border-box;margin:0}
+html,body{height:100%;overflow:hidden;background:#aaa6a4;color:#231a18;font:500 17px/1.4 Rub,system-ui,sans-serif;overscroll-behavior:none;touch-action:manipulation;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent}
+canvas{position:fixed;inset:0;width:100%;height:100%}
+[hidden]{display:none!important}
+#top,#bot{position:fixed;left:0;right:0;z-index:2;text-align:center;padding:0 18px;pointer-events:none}
+#top{top:max(16px,env(safe-area-inset-top))}
+#bot{bottom:max(20px,env(safe-area-inset-bottom));display:flex;flex-direction:column;align-items:center;gap:12px}
+#title{font:400 30px/1.1 Rub,sans-serif;font-weight:500}
+body.on #title,body.res #title{font-family:Dela,Impact,sans-serif;font-weight:400;font-size:clamp(46px,15vmin,96px);font-variant-numeric:tabular-nums}
+body.on #title{color:#fff;-webkit-text-stroke:10px #230a16;paint-order:stroke fill}
+#cap{max-width:420px;text-wrap:balance}
+body.on #cap{font:400 clamp(22px,6.2vmin,40px)/1.12 Dela,Impact,sans-serif;color:#fff;-webkit-text-stroke:8px #230a16;paint-order:stroke fill;max-width:620px;min-height:2.3em;display:flex;align-items:flex-end}
+.row{display:flex;gap:10px;width:100%;max-width:420px}
+button{flex:1;min-height:60px;border:0;border-radius:16px;padding:12px 16px;font:400 19px/1.1 Dela,Impact,sans-serif;cursor:pointer;pointer-events:auto;background:#231a18;color:#f3eeec;touch-action:manipulation}
+button:active{transform:scale(.97)}
+button:focus-visible{outline:3px solid #fff;outline-offset:3px}
+button.alt{background:#f3eeec;color:#231a18}
+body.on #main{background:#ffe03a;color:#230a16;box-shadow:0 0 0 5px #230a16}
+#mute{position:fixed;z-index:3;top:max(12px,env(safe-area-inset-top));right:12px;width:48px;min-height:48px;height:48px;padding:11px;border-radius:50%}
+#mute svg{display:block;width:100%;height:100%}
+@media (max-height:480px){body.on #cap{min-height:1.2em;font-size:20px}body.on #title,body.res #title{font-size:38px}#title{text-align:left}#bot{gap:8px}button{min-height:50px}}
+</style>
+</head>
+<body>
+<canvas id="c" role="img" aria-label="Свин с человеческим лицом смотрит прямо на тебя"></canvas>
+<div id="top"><div id="title">Он смотрит.</div></div>
+<div id="bot">
+  <div id="cap">Моргнёшь — жми кнопку. По-честному.</div>
+  <div class="row"><button id="main">Смотреть в ответ</button><button id="share" class="alt" hidden>Кинуть другу</button></div>
+</div>
+<button id="mute" aria-label="Выключить звук" aria-pressed="false"></button>
+
+<script src="../glyadelki/music.js"></script>
+<script>
+const $ = id => document.getElementById(id), cv = $('c'), g = cv.getContext('2d'), TAU = Math.PI * 2;
+const calm = matchMedia('(prefers-reduced-motion: reduce)').matches, clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+const store = { get() { try { return +localStorage.getItem('svin2-best') || 0 } catch (e) { return 0 } }, set(v) { try { localStorage.setItem('svin2-best', v) } catch (e) { } } };
+const big = new Image(), sm = new Image(); big.src = 'pig.webp'; sm.src = 'pig-s.webp';
+const CAPS = ['Не моргай', 'Он тоже не моргает', 'Он вообще не умеет', 'Ноги видел?', 'Дыши', 'Это не щёки, это всё', 'Он слышит, как ты думаешь', 'Не смотри на пятак', 'Ты посмотрел на пятак', 'Их стало больше', 'Он знает, где ты живёшь. В хлеву', 'Глаза уже чешутся, да?', 'Хрю', 'Он тебя запомнил', 'Музыка у него в голове', 'Мама бы гордилась', 'Чуть-чуть осталось. Нет', 'Он ждал тебя весь день', 'Красивый, скажи?', 'Причёска натуральная'];
+const END = [[5, 'Это даже не гляделки. Ты просто зашёл.'], [15, 'Свин разочарован. По лицу не видно, но поверь.'], [30, 'Нормально. Для человека.'], [60, 'Свин начал тебя уважать.'], [120, 'Глаза сухие, душа пустая, Свин доволен.'], [1e9, 'Ты теперь тоже свин. Добро пожаловать.']];
+
+let W, H, D; function size() { D = Math.min(2, devicePixelRatio || 1); W = innerWidth; H = innerHeight; cv.width = Math.round(W * D); cv.height = Math.round(H * D); }
+let mode = 'menu', time = 0, clock = 0, flash = 0, scene = 0, sceneT = 0, capI = 0, capT = 0, order = [], bx = .5, by = .5, vx = .33, vy = .27, lastBeat = -1, wake = null;
+
+/* Картинка квадратная: глаза на 0.514/0.323, середина туши на 0.5/0.53 */
+function pig(img, x, y, s, rot, sq = 0, flip = 1) { g.save(); g.translate(x, y); g.rotate(rot); g.scale(flip * (1 + sq), 1 - sq); g.drawImage(img, -s / 2, -s * .53, s, s); g.restore(); }
+const COL = [['#ff3d8b', '#ffe03a'], ['#12c4b8', '#ff3d8b'], ['#ffe03a', '#12c4b8'], ['#7a3cff', '#ff8a1f']];
+function burst(rot, c, k) { const l = Math.hypot(W, H) * .6, n = 14; g.fillStyle = c[0]; g.fillRect(0, 0, W, H); g.fillStyle = c[1]; g.beginPath(); for (let i = 0; i < n; i++) { const a = rot + i / n * TAU, w = TAU / n / 2 * (1 + k * .25); g.moveTo(W / 2, H / 2); g.lineTo(W / 2 + Math.cos(a) * l, H / 2 + Math.sin(a) * l); g.lineTo(W / 2 + Math.cos(a + w) * l, H / 2 + Math.sin(a + w) * l); } g.fill(); }
+function grey() { const q = g.createLinearGradient(0, 0, 0, H); q.addColorStop(0, '#a6a2a0'); q.addColorStop(.72, '#b7b2af'); q.addColorStop(1, '#918c8a'); g.fillStyle = q; g.fillRect(0, 0, W, H); }
+
+function draw(dt) {
+  g.setTransform(D, 0, 0, D, 0, 0); g.imageSmoothingQuality = 'high';
+  const S = Math.min(W * 1.04, H * .7), cx = W / 2, cy = H * .5;
+  if (mode !== 'on') {
+    grey(); const low = H < 480, s = S * ((low ? .84 : .9) + Math.sin(clock * .7) * .008), y = H * (low ? .38 : .46);
+    g.save(); g.translate(cx, y + s * .43); g.scale(1, .1); const q = g.createRadialGradient(0, 0, 0, 0, 0, s * .42); q.addColorStop(0, '#0009'); q.addColorStop(1, '#0000'); g.fillStyle = q; g.fillRect(-s, -s, s * 2, s * 2); g.restore();
+    pig(big, cx, y, s, 0);
+  } else {
+    const b = calm ? Music.pulse() * .3 : Music.pulse(), c = Music.cur(), n = c ? c.n : 0, side = n % 2 ? 1 : -1, p = c ? Math.min(1, c.p) : 0, sw = side * Math.sin(p * Math.PI), m = calm ? .25 : 1;
+    if (c && n !== lastBeat) { lastBeat = n; if (n % 32 === 0 && n) { scene = (scene + 1) % 6; sceneT = 0; bx = by = .5; } if (n % 16 === 0) Music.bpm = Math.min(192, Music.bpm + 3); if (Music.drop() && !Music.muted && navigator.vibrate) navigator.vibrate(14); }
+    sceneT += dt; burst(clock * (Music.drop() ? .55 : .2) * m, COL[Math.floor(n / 32) % 4], b);
+    const hop = -Math.sin(p * Math.PI) * S * .05 * m, sq = b * .07;
+    if (scene === 0) pig(big, cx, cy + hop, S, sw * .1 * m, sq);
+    else if (scene === 1) { /* хлев */
+      const k = Math.min(W, H) * .36, cols = Math.ceil(W / k) + 1, rows = Math.ceil(H / k) + 1;
+      for (let j = 0; j < rows; j++) for (let i = 0; i < cols; i++) { const o = (i + j) % 2 ? 1 : -1; pig(sm, (i + .5 - cols / 2) * k + cx, (j + .5 - rows / 2) * k + cy + o * hop * .7, k * .95, o * sw * .22 * m, sq * o); }
+      pig(big, cx, cy, S * .8 * (1 + b * .06), -sw * .06 * m);
+    } else if (scene === 2) { /* медленный наезд в глаза */
+      const z = Math.min(1, sceneT / 9), s = S * (1 + z * z * 2.1) * (1 + b * .03); pig(big, cx - s * .014 * z, cy + s * .2 * z, s, 0);
+    } else if (scene === 3) { /* летает и бьётся об края */
+      const s = S * .62, rx = s * .42 / W, ry = s * .44 / H; bx += vx * dt * (m + .2); by += vy * dt * (m + .2); if (bx < rx || bx > 1 - rx) { vx = Math.abs(vx) * (bx < rx ? 1 : -1); bx = clamp(bx, Math.min(rx, .5), Math.max(1 - rx, .5)); } if (by < ry || by > 1 - ry) { vy = Math.abs(vy) * (by < ry ? 1 : -1); by = clamp(by, ry, 1 - ry); }
+      pig(big, bx * W, by * H, s, sw * .2 * m, sq * 1.4);
+    } else if (scene === 4) { /* хоровод */
+      const rr = Math.min(W * .4, H * .34), k = Math.min(W, H) * .3; for (let i = 0; i < 8; i++) { const a = clock * .9 * m + i / 8 * TAU; pig(sm, cx + Math.cos(a) * rr, cy + Math.sin(a) * rr * 1.15, k, a + Math.PI / 2, sq); } pig(big, cx, cy + hop * .5, S * .62, -clock * .5 * m, sq);
+    } else { /* выглядывает снизу и с боков */
+      const k = Math.floor(n / 4) % 4, u = clamp((n % 4 + p) / 4, 0, 1), up = Math.min(1, Math.sin(u * Math.PI) * 1.6), s = S * 1.15; const pos = [[cx, H + s * .5 - up * s * .72, 0], [-s * .5 + up * s * .66, cy, Math.PI / 2 * .5], [cx, -s * .5 + up * s * .68, Math.PI], [W + s * .5 - up * s * .66, cy, -Math.PI / 2 * .5]][k]; pig(big, pos[0], pos[1], s, pos[2], sq * .5);
+    }
+    time += dt; $('title').textContent = time.toFixed(1);
+    if ((capT -= dt) <= 0) { if (!order.length) order = CAPS.map((_, i) => i).sort(() => Math.random() - .5); $('cap').textContent = capI++ ? CAPS[order.pop()] : CAPS[0]; capT = 3.4; }
+  }
+  if (flash > 0) { g.globalAlpha = Math.min(1, flash); g.fillStyle = '#fff'; g.fillRect(0, 0, W, H); g.globalAlpha = 1; flash -= dt * 2.5; }
+}
+function start() {
+  mode = 'on'; time = 0; scene = 0; sceneT = 0; capT = 0; capI = 0; lastBeat = -1; flash = calm ? 0 : .8; document.body.className = 'on'; $('main').textContent = 'Я моргнул'; $('share').hidden = true;
+  Music.start(false, 126); Music.fx('oink', 45, .7, 1); try { navigator.wakeLock && navigator.wakeLock.request('screen').then(w => wake = w).catch(() => { }); } catch (e) { }
+}
+function stop() {
+  mode = 'res'; Music.stop(); Music.fx('fart', 1, .8); setTimeout(() => mode === 'res' && Music.fx('oink', 43, .5, .9), 1500); if (wake) { wake.release(); wake = null; }
+  const rec = store.get(), nw = time > rec; if (nw) store.set(time.toFixed(1)); document.body.className = 'res';
+  $('title').textContent = time.toFixed(1) + ' с'; $('cap').textContent = END.find(e => time < e[0])[1] + (nw ? ' Это рекорд.' : ' Рекорд: ' + rec + ' с.'); $('main').textContent = 'Ещё раз'; $('share').hidden = false;
+}
+$('main').onclick = () => { if (mode === 'on') { if (time > .6) stop(); } else start(); };
+$('share').onclick = async () => { const text = `Я смотрел на него ${time.toFixed(1)} с. Теперь ты:`, url = location.href.split(/[?#]/)[0]; try { if (navigator.share && matchMedia('(pointer:coarse)').matches) await navigator.share({ text, url }); else { await navigator.clipboard.writeText(text + ' ' + url); $('share').textContent = 'Скопировано'; setTimeout(() => $('share').textContent = 'Кинуть другу', 1600); } } catch (e) { if (e.name !== 'AbortError') prompt('Скопируй ссылку:', url); } };
+function icon() { $('mute').innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path fill="currentColor" d="M4 9h4l5-4v14l-5-4H4z"/>' + (Music.muted ? '<path d="m17 9 5 6m0-6-5 6"/>' : '<path d="M17 9q2 3 0 6m3-9q4 6 0 12"/>') + '</svg>'; $('mute').setAttribute('aria-pressed', Music.muted); }
+$('mute').onclick = () => { Music.mute(!Music.muted); icon(); };
+document.addEventListener('visibilitychange', () => { if (Music.ctx) document.hidden ? Music.ctx.suspend() : Music.ctx.resume(); });
+addEventListener('resize', size); size(); icon();
+let prev = 0; function loop(t) { const dt = Math.min(.05, (t - prev) / 1000 || 0); prev = t; clock += dt; draw(dt); requestAnimationFrame(loop); } requestAnimationFrame(loop);
+</script>
+</body>
+</html>

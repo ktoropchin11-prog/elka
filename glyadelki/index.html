@@ -17,7 +17,7 @@
 @font-face{font-family:Rub;font-weight:500;src:url(rubik-lat.woff2) format("woff2");unicode-range:U+0000-00FF,U+2000-206F;font-display:swap}
 :root{--wine:#4a0f1c;--dark:#1d060c;--cream:#ffe9c9;--gold:#ffc53d;--teal:#19c7bd}
 *{box-sizing:border-box;margin:0}
-html,body{height:100%;overflow:hidden;background:var(--wine);color:var(--cream);font:500 17px/1.4 Rub,system-ui,sans-serif;overscroll-behavior:none;-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent}
+html,body{height:100%;overflow:hidden;background:var(--wine);color:var(--cream);font:500 17px/1.4 Rub,system-ui,sans-serif;overscroll-behavior:none;touch-action:manipulation;-webkit-touch-callout:none;-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent}
 canvas{position:fixed;inset:0;width:100%;height:100%;touch-action:none}
 body.play canvas{cursor:none}
 h1,h2,.big,button{font-family:Dela,Impact,sans-serif;font-weight:400}
@@ -49,6 +49,7 @@ button:focus-visible{outline:3px solid #fff;outline-offset:3px}
 .pop b{display:block;font-size:13px;color:#8a5b66}
 @keyframes in{from{transform:translateY(-40px) scale(.8);opacity:0}}
 #say{position:fixed;z-index:3;pointer-events:none;background:#fff;color:#26161a;padding:9px 14px;border-radius:18px;max-width:230px;font-size:16px;text-align:center;transform:translate(-50%,-100%)}
+@media (max-height:480px){.screen{padding-top:10px;padding-bottom:10px}h1,h2{font-size:30px}h1 br{display:none}.panel{padding:10px 16px 14px;font-size:14px;max-width:560px}.big{font-size:28px}.row{margin-top:8px}button{padding:11px 16px;font-size:16px}#best{margin-top:8px;font-size:13px}}
 #say:after{content:"";position:absolute;left:50%;bottom:-9px;border:10px solid transparent;border-top-color:#fff;border-bottom:0;margin-left:-10px}
 </style>
 </head>
@@ -56,7 +57,7 @@ button:focus-visible{outline:3px solid #fff;outline-offset:3px}
 <canvas id="c" aria-label="Свин смотрит на тебя"></canvas>
 
 <section class="screen" id="menu">
-  <h1>Гляделки<br>со Свином</h1>
+  <h1>Гляделки <br>со Свином</h1>
   <div class="panel">
     <p>Держи прицел у Свина между глаз. Отведёшь взгляд — веки закроются, и ты проиграл. На телефоне просто води пальцем.</p>
     <div class="row"><button id="go">Смотреть в глаза</button></div>
@@ -170,7 +171,7 @@ function begin(r) {
   left = q.dur; focus = 1; evT = rnd(...q.gap); ph = 0; Object.assign(P, { hat: q.hat, lid: 0, tears: 0, red: 0, lose: false });
   $('rname').textContent = q.name; $('bar').hidden = q.dur === Infinity; $('bar').firstChild.style.width = '100%'; $('sec').textContent = total.toFixed(1) + ' с'; show('hud');
   if (touch || !r) { eye.x = W / 2; eye.y = H * .5; }
-  Music.start(false, q.bpm);
+  Music.start(false, q.bpm); if (!wake && navigator.wakeLock) navigator.wakeLock.request('screen').then(w => { wake = w; w.onrelease = () => wake = null; }).catch(() => { });
   ['3', '2', '1', 'ЗЫРЬ!'].forEach((s, i) => later(() => { $('count').hidden = false; $('count').textContent = s; if (i === 3) { mode = 'play'; Music.fx('oink', 57, .4, 1); later(() => $('count').hidden = true, 500); } }, i * 480));
 }
 function lose() {
@@ -210,7 +211,7 @@ function update(dt) {
     const kx = (keys.ArrowRight ? 1 : 0) - (keys.ArrowLeft ? 1 : 0), ky = (keys.ArrowDown ? 1 : 0) - (keys.ArrowUp ? 1 : 0); eye.x = clamp(eye.x + kx * dt * W * .7, 0, W); eye.y = clamp(eye.y + ky * dt * H * .7, 0, H);
     total += dt; left -= dt; P.red = left === Infinity ? .8 : 1 - left / q.dur; P.lid = P.red > .8 && left !== Infinity ? Math.max(0, Math.sin(clock * 22)) * .45 * (P.red - .8) * 5 : 0;
     P.x = cx + ox; P.y = cy + oy;
-    const on = Math.hypot(eye.x - P.x, eye.y - (P.y - s * 15)) < s * 55; P.on = on || P.hidden;
+    const on = Math.hypot(eye.x - P.x, eye.y - (P.y - s * 15)) < s * 55; P.on = on || P.hidden; if (wasOn && !P.on && navigator.vibrate) navigator.vibrate(30); wasOn = P.on;
     focus = clamp(focus + (P.on ? dt * .35 : -dt * q.drain), 0, 1);
     $('sec').textContent = total.toFixed(1) + ' с'; $('bar').firstChild.style.width = clamp(left / q.dur * 100, 0, 100) + '%';
     if (focus <= 0) lose(); else if (left <= 0) win();
@@ -224,7 +225,7 @@ function update(dt) {
   flies = flies.filter(f => (f.life -= dt) > 0); if (parade && (parade.x += dt * .3) > 1.6) parade = null;
   conf.forEach(c => { c.x += c.vx * dt; c.y += c.vy * dt; c.vy += H * 1.5 * dt; c.vx *= .985; c.r += dt * 5; }); conf = conf.filter(c => c.y < H + 40);
 }
-let lost = 0;
+let lost = 0, wake = null, wasOn = true;
 function draw() {
   const b = Music.pulse(), drop = Music.drop() && mode !== 'end'; g.setTransform(D, 0, 0, D, 0, 0); carpet = carpet || makeCarpet();
   g.save(); g.translate(W / 2, H / 2); if (!calm) { g.rotate(drop ? clock * .25 : 0); g.scale(1 + b * .035, 1 + b * .035); } const cs = carpet.width; g.drawImage(carpet, -cs / 2, -cs / 2); g.restore();

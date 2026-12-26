@@ -101,7 +101,7 @@
   const M = {
     ctx: null, out: null, bpm: 112, menu: true, step: 0, next: 0, on: false, muted: false, beats: [],
     init() {
-      if (!this.ctx) { const C = root.AudioContext || root.webkitAudioContext; if (!C) return; this.ctx = new C(); this.out = master(this.ctx); this.out.vol.gain.value = this.muted ? 0 : 1; setInterval(() => this.tick(), 25); }
+      if (!this.ctx) { const C = root.AudioContext || root.webkitAudioContext; if (!C) return; /* iPhone: играть, даже если сбоку включён беззвучный */ try { if (navigator.audioSession) navigator.audioSession.type = 'playback'; } catch (e) { } this.ctx = new C(); this.out = master(this.ctx); this.out.vol.gain.value = this.muted ? 0 : 1; setInterval(() => this.tick(), 25); }
       this.ctx.resume();
     },
     start(menu, bpm) { this.init(); if (!this.ctx) return; this.menu = menu; this.bpm = bpm; this.step = 0; this.next = this.ctx.currentTime + .08; this.beats = []; this.on = true; },
