@@ -35,9 +35,14 @@ button:active{transform:scale(.97)}
 button:focus-visible{outline:3px solid #fff;outline-offset:3px}
 button.alt{background:#f3eeec;color:#231a18}
 body.on #main{background:#ffe03a;color:#230a16;box-shadow:0 0 0 5px #230a16}
-#mute{position:fixed;z-index:3;top:max(12px,env(safe-area-inset-top));right:12px;width:48px;min-height:48px;height:48px;padding:11px;border-radius:50%}
-#mute svg{display:block;width:100%;height:100%}
-@media (max-height:480px){body.on #cap{min-height:1.2em;font-size:20px}body.on #title,body.res #title{font-size:38px}#title{text-align:left}#bot{gap:8px}button{min-height:50px}}
+@media (max-height:480px) and (orientation:landscape){
+#top{text-align:left;padding-left:max(18px,env(safe-area-inset-left))}
+body.on #title,body.res #title{font-size:40px}
+#bot{left:50%;bottom:0;top:58px;justify-content:center;padding-right:max(18px,env(safe-area-inset-right));gap:14px}
+body.on #bot{left:0;top:auto;bottom:14px;flex-direction:row;align-items:flex-end;justify-content:space-between;padding-left:max(18px,env(safe-area-inset-left))}
+body.on #cap{font-size:20px;max-width:25vw;min-height:0;text-align:left}
+body.on .row{width:25vw}
+button{min-height:52px;font-size:17px}}
 </style>
 </head>
 <body>
@@ -47,10 +52,11 @@ body.on #main{background:#ffe03a;color:#230a16;box-shadow:0 0 0 5px #230a16}
   <div id="cap">Моргнёшь — жми кнопку. По-честному.</div>
   <div class="row"><button id="main">Смотреть в ответ</button><button id="share" class="alt" hidden>Кинуть другу</button></div>
 </div>
-<button id="mute" aria-label="Выключить звук" aria-pressed="false"></button>
 
-<script src="../glyadelki/music.js"></script>
+<script src="../glyadelki/music.js?v=3"></script>
+<script src="../glyadelki/volume.js?v=3"></script>
 <script>
+let cap = 2, slow = 16;
 const $ = id => document.getElementById(id), cv = $('c'), g = cv.getContext('2d'), TAU = Math.PI * 2;
 const calm = matchMedia('(prefers-reduced-motion: reduce)').matches, clamp = (v, a, b) => Math.max(a, Math.min(b, v));
 const store = { get() { try { return +localStorage.getItem('svin2-best') || 0 } catch (e) { return 0 } }, set(v) { try { localStorage.setItem('svin2-best', v) } catch (e) { } } };
@@ -58,7 +64,7 @@ const big = new Image(), sm = new Image(); big.src = 'pig.webp'; sm.src = 'pig-s
 const CAPS = ['Не моргай', 'Он тоже не моргает', 'Он вообще не умеет', 'Ноги видел?', 'Дыши', 'Это не щёки, это всё', 'Он слышит, как ты думаешь', 'Не смотри на пятак', 'Ты посмотрел на пятак', 'Их стало больше', 'Он знает, где ты живёшь. В хлеву', 'Глаза уже чешутся, да?', 'Хрю', 'Он тебя запомнил', 'Музыка у него в голове', 'Мама бы гордилась', 'Чуть-чуть осталось. Нет', 'Он ждал тебя весь день', 'Красивый, скажи?', 'Причёска натуральная'];
 const END = [[5, 'Это даже не гляделки. Ты просто зашёл.'], [15, 'Свин разочарован. По лицу не видно, но поверь.'], [30, 'Нормально. Для человека.'], [60, 'Свин начал тебя уважать.'], [120, 'Глаза сухие, душа пустая, Свин доволен.'], [1e9, 'Ты теперь тоже свин. Добро пожаловать.']];
 
-let W, H, D; function size() { D = Math.min(2, devicePixelRatio || 1); W = innerWidth; H = innerHeight; cv.width = Math.round(W * D); cv.height = Math.round(H * D); }
+let W, H, D; function size() { D = Math.min(cap, devicePixelRatio || 1); W = cv.clientWidth; H = cv.clientHeight; cv.width = Math.round(W * D); cv.height = Math.round(H * D); }
 let mode = 'menu', time = 0, clock = 0, flash = 0, scene = 0, sceneT = 0, capI = 0, capT = 0, order = [], bx = .5, by = .5, vx = .33, vy = .27, lastBeat = -1, wake = null;
 
 /* Картинка квадратная: глаза на 0.514/0.323, середина туши на 0.5/0.53 */
@@ -69,9 +75,9 @@ function grey() { const q = g.createLinearGradient(0, 0, 0, H); q.addColorStop(0
 
 function draw(dt) {
   g.setTransform(D, 0, 0, D, 0, 0); g.imageSmoothingQuality = 'high';
-  const S = Math.min(W * 1.04, H * .7), cx = W / 2, cy = H * .5;
+  const low = H < 480 && W > H, S = low ? H * .98 : Math.min(W * 1.04, H * .7), cy = H * .5, cx = low && mode !== 'on' ? W * .27 : W / 2;
   if (mode !== 'on') {
-    grey(); const low = H < 480, s = S * ((low ? .84 : .9) + Math.sin(clock * .7) * .008), y = H * (low ? .38 : .46);
+    grey(); const s = S * ((low ? .84 : .9) + Math.sin(clock * .7) * .008), y = H * (low ? .56 : .46);
     g.save(); g.translate(cx, y + s * .43); g.scale(1, .1); const q = g.createRadialGradient(0, 0, 0, 0, 0, s * .42); q.addColorStop(0, '#0009'); q.addColorStop(1, '#0000'); g.fillStyle = q; g.fillRect(-s, -s, s * 2, s * 2); g.restore();
     pig(big, cx, y, s, 0);
   } else {
@@ -100,6 +106,7 @@ function draw(dt) {
   if (flash > 0) { g.globalAlpha = Math.min(1, flash); g.fillStyle = '#fff'; g.fillRect(0, 0, W, H); g.globalAlpha = 1; flash -= dt * 2.5; }
 }
 function start() {
+  full();
   mode = 'on'; time = 0; scene = 0; sceneT = 0; capT = 0; capI = 0; lastBeat = -1; flash = calm ? 0 : .8; document.body.className = 'on'; $('main').textContent = 'Я моргнул'; $('share').hidden = true;
   Music.start(false, 126); Music.fx('oink', 45, .7, 1); try { navigator.wakeLock && navigator.wakeLock.request('screen').then(w => wake = w).catch(() => { }); } catch (e) { }
 }
@@ -110,11 +117,14 @@ function stop() {
 }
 $('main').onclick = () => { if (mode === 'on') { if (time > .6) stop(); } else start(); };
 $('share').onclick = async () => { const text = `Я смотрел на него ${time.toFixed(1)} с. Теперь ты:`, url = location.href.split(/[?#]/)[0]; try { if (navigator.share && matchMedia('(pointer:coarse)').matches) await navigator.share({ text, url }); else { await navigator.clipboard.writeText(text + ' ' + url); $('share').textContent = 'Скопировано'; setTimeout(() => $('share').textContent = 'Кинуть другу', 1600); } } catch (e) { if (e.name !== 'AbortError') prompt('Скопируй ссылку:', url); } };
-function icon() { $('mute').innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path fill="currentColor" d="M4 9h4l5-4v14l-5-4H4z"/>' + (Music.muted ? '<path d="m17 9 5 6m0-6-5 6"/>' : '<path d="M17 9q2 3 0 6m3-9q4 6 0 12"/>') + '</svg>'; $('mute').setAttribute('aria-pressed', Music.muted); }
-$('mute').onclick = () => { Music.mute(!Music.muted); icon(); };
 document.addEventListener('visibilitychange', () => { if (Music.ctx) document.hidden ? Music.ctx.suspend() : Music.ctx.resume(); });
-addEventListener('resize', size); size(); icon();
-let prev = 0; function loop(t) { const dt = Math.min(.05, (t - prev) / 1000 || 0); prev = t; clock += dt; draw(dt); requestAnimationFrame(loop); } requestAnimationFrame(loop);
+addEventListener('resize', size); size();
+
+/* Телефон: на весь экран, где браузер это умеет */
+function full() { const e = document.documentElement; if (matchMedia('(pointer:coarse)').matches && e.requestFullscreen && !document.fullscreenElement) e.requestFullscreen({ navigationUI: 'hide' }).catch(() => { }); }
+/* Слабый телефон: если кадры тяжёлые, снижаем чёткость, а не скорость */
+function pace(ms) { if (document.hidden || ms > 400) return; slow = slow * .95 + ms * .05; if (slow > 27 && cap > 1) { cap = Math.max(1, cap - .35); slow = 16; size(); } }
+let prev = 0; function loop(t) { pace(t - prev); const dt = Math.min(.05, (t - prev) / 1000 || 0); prev = t; clock += dt; draw(dt); requestAnimationFrame(loop); } requestAnimationFrame(loop);
 </script>
 </body>
 </html>

@@ -99,9 +99,9 @@
   }
 
   const M = {
-    ctx: null, out: null, bpm: 112, menu: true, step: 0, next: 0, on: false, muted: false, beats: [],
+    ctx: null, out: null, bpm: 112, menu: true, step: 0, next: 0, on: false, muted: false, vol: .7, beats: [],
     init() {
-      if (!this.ctx) { const C = root.AudioContext || root.webkitAudioContext; if (!C) return; /* iPhone: играть, даже если сбоку включён беззвучный */ try { if (navigator.audioSession) navigator.audioSession.type = 'playback'; } catch (e) { } this.ctx = new C(); this.out = master(this.ctx); this.out.vol.gain.value = this.muted ? 0 : 1; setInterval(() => this.tick(), 25); }
+      if (!this.ctx) { const C = root.AudioContext || root.webkitAudioContext; if (!C) return; /* iPhone: играть, даже если сбоку включён беззвучный */ try { if (navigator.audioSession) navigator.audioSession.type = 'playback'; } catch (e) { } this.ctx = new C(); this.out = master(this.ctx); this.out.vol.gain.value = this.vol; setInterval(() => this.tick(), 25); }
       this.ctx.resume();
     },
     start(menu, bpm) { this.init(); if (!this.ctx) return; this.menu = menu; this.bpm = bpm; this.step = 0; this.next = this.ctx.currentTime + .08; this.beats = []; this.on = true; },
@@ -120,7 +120,7 @@
     cur() { if (!this.on || !this.ctx) return null; const n = this.ctx.currentTime; for (let i = this.beats.length - 1; i >= 0; i--) if (this.beats[i][0] <= n) return { p: (n - this.beats[i][0]) / this.beats[i][1], n: this.beats[i][2] }; return null; },
     drop() { const b = this.cur(); return !!b && !this.menu && Math.floor((b.n % 128) / 32) % 2 === 1; },
     fx(name, ...a) { if (this.ctx) V[name](this.ctx, this.out, this.ctx.currentTime + .01, ...a); },
-    mute(m) { this.muted = m; if (this.out) this.out.vol.gain.setTargetAtTime(m ? 0 : 1, this.ctx.currentTime, .01); },
+    setVolume(x) { this.muted = !x; this.vol = Math.pow(x, 1.6); if (this.out) this.out.vol.gain.setTargetAtTime(this.vol, this.ctx.currentTime, .015); },
     _play: play, _master: master
   };
   root.Music = M;
